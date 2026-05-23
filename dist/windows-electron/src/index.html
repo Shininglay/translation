@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PaperLens</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="reader">
+        <header class="toolbar">
+          <button id="openPdfButton" class="primary">打开 PDF</button>
+          <span id="fileName" class="file-name">未打开 PDF</span>
+          <span class="spacer"></span>
+          <button id="zoomOutButton" title="缩小">−</button>
+          <button id="zoomInButton" title="放大">＋</button>
+        </header>
+        <nav id="tabs" class="tabs"></nav>
+        <div id="pdfContainer" class="pdf-container">
+          <div class="empty-state">打开一篇 PDF 文献</div>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <header class="side-header">
+          <strong>翻译</strong>
+          <button id="copyButton" title="复制译文">复制</button>
+        </header>
+
+        <div class="settings">
+          <label class="row">
+            <span>自动翻译</span>
+            <input id="autoTranslate" type="checkbox" checked />
+          </label>
+
+          <label>
+            <span>翻译引擎</span>
+            <select id="provider"></select>
+          </label>
+
+          <label>
+            <span>原文语言</span>
+            <select id="sourceLanguage"></select>
+          </label>
+
+          <label>
+            <span>目标语言</span>
+            <select id="targetLanguage"></select>
+          </label>
+
+          <div id="aiFields" class="provider-fields">
+            <label>
+              <span>Endpoint</span>
+              <input id="aiEndpoint" />
+            </label>
+            <label>
+              <span>Model</span>
+              <input id="aiModel" />
+            </label>
+            <label>
+              <span>API Key</span>
+              <input id="aiAPIKey" type="password" />
+            </label>
+          </div>
+
+          <div id="libreFields" class="provider-fields">
+            <label>
+              <span>Endpoint</span>
+              <input id="libreEndpoint" value="https://libretranslate.com" />
+            </label>
+            <label>
+              <span>API Key</span>
+              <input id="libreAPIKey" type="password" />
+            </label>
+          </div>
+
+          <div id="baiduFields" class="provider-fields">
+            <label>
+              <span>AppID</span>
+              <input id="baiduAppID" />
+            </label>
+            <label>
+              <span>Secret Key</span>
+              <input id="baiduSecretKey" type="password" />
+            </label>
+          </div>
+
+          <div id="ollamaFields" class="provider-fields">
+            <label>
+              <span>Endpoint</span>
+              <input id="ollamaEndpoint" value="http://localhost:11434" />
+            </label>
+            <label>
+              <span>Model</span>
+              <input id="ollamaModel" value="qwen2.5:7b" />
+            </label>
+          </div>
+
+          <label class="row">
+            <span>学术模式</span>
+            <input id="academicMode" type="checkbox" checked />
+          </label>
+
+          <label>
+            <span>术语表</span>
+            <textarea id="glossary" rows="4" placeholder="transformer = Transformer
+attention = 注意力机制"></textarea>
+          </label>
+        </div>
+
+        <section class="text-panel">
+          <h2>选中原文</h2>
+          <textarea id="selectedText" rows="8"></textarea>
+          <button id="translateButton" class="primary">翻译选中内容</button>
+        </section>
+
+        <section class="text-panel result">
+          <h2>译文 <span id="status"></span></h2>
+          <textarea id="translatedText" rows="12"></textarea>
+          <p id="errorMessage" class="error"></p>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,227 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  --border: #d7dbe2;
+  --text: #1f2933;
+  --muted: #667085;
+  --bg: #eef1f5;
+  --panel: #ffffff;
+  --accent: #2663d9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  height: 100vh;
+}
+
+.reader {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  min-width: 0;
+}
+
+.toolbar,
+.side-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.file-name {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  min-height: 42px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #f4f6f8;
+  padding: 5px 8px;
+}
+
+.tab.active {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+
+.tab-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.tab-close {
+  border: 0;
+  padding: 0 2px;
+  background: transparent;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.pdf-container {
+  overflow: auto;
+  padding: 22px;
+  background: #dfe4ea;
+}
+
+.empty-state {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.page {
+  position: relative;
+  margin: 0 auto 18px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.18);
+}
+
+.page canvas,
+.textLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.textLayer {
+  opacity: 0.2;
+  line-height: 1;
+}
+
+.textLayer span {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.sidebar {
+  min-width: 0;
+  overflow: auto;
+  border-left: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.settings,
+.text-panel {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+label.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--text);
+  background: white;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.provider-fields {
+  display: none;
+}
+
+.provider-fields.visible {
+  display: block;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.result {
+  border-bottom: 0;
+}
+
+#status {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.error {
+  color: #b42318;
+  white-space: pre-wrap;
+}
